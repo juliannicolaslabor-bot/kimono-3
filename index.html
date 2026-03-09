@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>K-MION Location</title>
+  <meta name="description" content="Réservation K-MION simple, rapide et optimisée téléphone." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="bg bg-1"></div>
+  <div class="bg bg-2"></div>
+
+  <header class="hero">
+    <div class="hero__wrap">
+      <img src="assets/logo.png" alt="K-MION" class="hero__logo" />
+      <div class="hero__text">
+        <span class="eyebrow">Réservation rapide</span>
+        <h1>Réservez votre K-MION en quelques clics</h1>
+        <p>Choisissez votre véhicule, sélectionnez vos horaires et obtenez automatiquement le prix avant l'envoi sur WhatsApp.</p>
+        <a href="#fleet" class="hero__cta">Choisir un véhicule</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="fleet" class="section">
+      <div class="section-head">
+        <span>Notre flotte</span>
+        <h2>Appuyez sur un véhicule</h2>
+      </div>
+
+      <div class="fleet-grid">
+        <button class="truck-card active" type="button"
+          data-vehicle="3m³"
+          data-title="Utilitaire 3m³"
+          data-price="80"
+          data-image="assets/truck-3m3.jpeg"
+          data-desc="Petit utilitaire idéal pour cartons, petits volumes et trajets rapides.">
+          <div class="truck-card__image">
+            <img src="assets/truck-3m3.jpeg" alt="Camion 3m3 K-MION">
+          </div>
+          <div class="truck-card__body">
+            <div>
+              <h3>3m³</h3>
+              <p>Petit utilitaire</p>
+            </div>
+            <strong>80€ / jour</strong>
+          </div>
+        </button>
+
+        <button class="truck-card" type="button"
+          data-vehicle="12m³"
+          data-title="Utilitaire 12m³"
+          data-price="110"
+          data-image="assets/truck-12m3.jpeg"
+          data-desc="Utilitaire intermédiaire pour meubles, électroménager et déménagement moyen.">
+          <div class="truck-card__image">
+            <img src="assets/truck-12m3.jpeg" alt="Camion 12m3 K-MION">
+          </div>
+          <div class="truck-card__body">
+            <div>
+              <h3>12m³</h3>
+              <p>Utilitaire moyen</p>
+            </div>
+            <strong>110€ / jour</strong>
+          </div>
+        </button>
+
+        <button class="truck-card" type="button"
+          data-vehicle="20m³"
+          data-title="Camion 20m³ avec hayon"
+          data-price="150"
+          data-image="assets/truck-20m3.jpeg"
+          data-desc="Grand volume pour gros déménagement et chargement plus confortable.">
+          <div class="truck-card__image">
+            <img src="assets/truck-20m3.jpeg" alt="Camion 20m3 K-MION">
+          </div>
+          <div class="truck-card__body">
+            <div>
+              <h3>20m³</h3>
+              <p>Avec hayon</p>
+            </div>
+            <strong>150€ / jour</strong>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <section id="booking" class="section booking">
+      <div class="booking-card">
+        <div class="booking-top">
+          <div>
+            <span class="mini">Véhicule choisi</span>
+            <h2 id="selectedTitle">Utilitaire 3m³</h2>
+            <p id="selectedDesc">Petit utilitaire idéal pour cartons, petits volumes et trajets rapides.</p>
+          </div>
+          <div class="selected-badge" id="selectedBadge">3m³</div>
+        </div>
+
+        <div class="selected-visual">
+          <img id="selectedImage" src="assets/truck-3m3.jpeg" alt="Véhicule choisi">
+        </div>
+
+        <form id="bookingForm" class="form-grid">
+          <div class="field full">
+            <label for="vehicle">Véhicule choisi</label>
+            <input id="vehicle" type="text" value="3m³" readonly>
+          </div>
+
+          <div class="field">
+            <label for="startDate">Date de départ</label>
+            <input id="startDate" type="date" required>
+          </div>
+
+          <div class="field">
+            <label for="startTime">Heure de départ</label>
+            <input id="startTime" type="time" required>
+          </div>
+
+          <div class="field">
+            <label for="endDate">Date de retour</label>
+            <input id="endDate" type="date" required>
+          </div>
+
+          <div class="field">
+            <label for="endTime">Heure de retour</label>
+            <input id="endTime" type="time" required>
+          </div>
+
+          <div class="field">
+            <label for="name">Nom</label>
+            <input id="name" type="text" placeholder="Votre nom" required>
+          </div>
+
+          <div class="field">
+            <label for="phone">Téléphone</label>
+            <input id="phone" type="tel" placeholder="06 00 00 00 00" required>
+          </div>
+
+          <div class="field full">
+            <label for="notes">Informations complémentaires</label>
+            <textarea id="notes" rows="4" placeholder="Adresse, question, précision..."></textarea>
+          </div>
+
+          <div class="price-box full">
+            <div>
+              <span class="mini">Prix estimé</span>
+              <h3 id="priceDisplay">80€</h3>
+              <p id="durationDisplay">Base 1 jour • 80€ / jour</p>
+            </div>
+            <div class="price-note">Le prix s'ajuste automatiquement selon le véhicule et la durée.</div>
+          </div>
+
+          <button class="submit-btn full" type="submit">Envoyer sur WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
